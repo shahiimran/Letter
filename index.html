@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>চিঠি — তোমার জন্য</title>
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--accent:#ff6b81;--muted:#9aa4b2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family: system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali','Noto Sans',Arial; background: linear-gradient(135deg,#071021 0%, #0f1724 100%); color:#e6eef6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .container{width:100%;max-width:900px}.cover{background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent); border-radius:16px;padding:48px;box-shadow:0 10px 30px rgba(2,6,23,0.6);display:flex;gap:32px;align-items:center}
+    .cover-left{flex:1}
+    .cover-right{width:260px;text-align:center}
+    h1{margin:0 0 8px;font-size:28px;letter-spacing:0.4px}
+    p.lead{margin:0;color:var(--muted)}
+    .meta{margin-top:14px;color:var(--muted);font-size:13px}
+
+    .letter{margin-top:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:28px;display:none}
+    .paper{background:#fff;color:#111;border-radius:8px;padding:26px;max-width:680px;margin:0 auto;box-shadow:0 6px 16px rgba(3,6,23,0.12)}
+    .paper h2{margin:0 0 6px;font-size:20px;color:#222}
+    .paper p{margin:12px 0;line-height:1.7;font-size:16px}
+    .signature{margin-top:18px;text-align:right;font-weight:600}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in{animation:fadeIn .45s ease both}
+
+    @media (max-width:720px){.cover{flex-direction:column;text-align:center}.cover-right{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="cover fade-in" id="cover">
+      <div class="cover-left">
+        <h1>একটা ছোট জিনিস — তোমার জন্য</h1>
+        <p class="lead">এই চিঠিটা তুমি যখন খুলবে, জানবে — একটা হৃদয় তোমার কথা নিয়েই বেঁচে।</p>
+        <div class="meta">লিখেছেন: <strong> একজন </strong> • তারিখ: <span id="date"></span></div>
+        <button class="open-btn" id="openBtn" style="margin-top:22px;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff9aa2);color:white;border:0;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(255,107,129,0.18)">💌 চিঠি খুলো</button>
+      </div>
+      <div class="cover-right">
+        <div style="width:200px;height:200px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,107,129,0.06));display:flex;align-items:center;justify-content:center;flex-direction:column">
+          <div style="font-size:46px">💖</div>
+          <div style="margin-top:10px;color:var(--muted)">তোমাকে আমার ভালোবাসা</div>
+        </div>
+      </div>
+    </div>
+    <div class="letter" id="letter">
+      <div class="paper fade-in" id="paper">
+        <h2>প্রিয় —</h2>
+        <p>তুমি প্রয়োজনের চাইতে অনেক বেশি সুন্দরী।</p>
+        <p>এত সুন্দর না হলেও চলতো — তবুও তুমিই অসাধারণ।</p>
+        <p>আমি অনেক'কে দেখেছি, তোমার মত কাউকে মনে হয়নি।</p>
+        <p>তোমার মধ্যে একটা মায়া আছে — যার কাছে প্রতিদিন একটু করে হারাই।</p>
+        <p>অনেকক্ষণ তোমার দিকে তাকিয়ে থাকলে বুকের বা পাশে ব্যথা হয়... 💌</p>
+
+        <div class="signature">শুভেচ্ছায়,<br>তোমার একজন</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dateEl = document.getElementById('date');
+    const now = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dateEl.textContent = now.toLocaleDateString('bn-BD', options);
+
+    const openBtn = document.getElementById('openBtn');
+    const cover = document.getElementById('cover');
+    const letter = document.getElementById('letter');
+
+    let audioPlayed = false;
+
+    openBtn.addEventListener('click', () => {
+      cover.style.display = 'none';
+      letter.style.display = 'block';
+      window.scrollTo({top:0,behavior:'smooth'});
+
+      if(audioPlayed) return; // একবারেই প্লে হবে
+
+      // ভিডিও এলিমেন্ট তৈরি, কিন্তু ডিভাইসে ভিডিও দেখা যাবে না, শুধু সাউন্ড
+      const audio = document.createElement('video');
+      audio.src = 's.mp4';  // এখানে আপনার ভিডিও ফাইলের নাম ঠিক থাকলেই হবে
+      audio.autoplay = true;
+      audio.loop = true;
+      audio.muted = false;
+      audio.style.display = 'none'; // ভিডিও দেখা যাবে না
+      audio.playsInline = true;
+
+      document.body.appendChild(audio);
+
+      audio.play().catch(e => {
+        console.log('অটোমেটিক প্লে ব্লক হয়েছে:', e);
+      });
+
+      audioPlayed = true;
+    });
+  </script>
+</body>
+</html>
